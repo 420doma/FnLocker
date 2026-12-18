@@ -1,6 +1,6 @@
 const EPIC_CLIENT_ID = 'ec684b8c687f479fadea3cb2ad83f5c6';
 const EPIC_AUTH_URL = `https://www.epicgames.com/id/api/redirect?clientId=${EPIC_CLIENT_ID}&responseType=code`;
-const DEFAULT_BACKEND_URL = 'https://doma.tail0580b3.ts.net/fnlocker';
+const DEFAULT_BACKEND_URL = 'https://bright-river-32dfd5c7.tunnl.gg';
 
 const RARITY_VAR = {
   common: '--common', uncommon: '--uncommon', rare: '--rare',
