@@ -8,7 +8,8 @@ const RARITY_VAR = {
 
 const CATEGORY_LABEL = {
   outfits: 'Skin', backpacks: 'Zaino', pickaxes: 'Piccone',
-  gliders: 'Deltaplano', emotes: 'Emote'
+  gliders: 'Deltaplano', contrails: 'Scia', wraps: 'Wrap',
+  music: 'Musica', loadingscreens: 'Schermata', emotes: 'Emote'
 };
 
 let currentLocker = null;
@@ -121,7 +122,7 @@ function renderStats(stats) {
 
 function renderLoadoutStrip(locker) {
   const slots = document.querySelectorAll('#loadoutStrip .slot');
-  const order = ['outfits', 'backpacks', 'pickaxes', 'gliders', 'emotes'];
+  const order = ['outfits', 'backpacks', 'pickaxes', 'gliders', 'contrails', 'wraps', 'emotes'];
   slots.forEach((slot, i) => {
     const cat = order[i];
     const item = (locker[cat] || [])[0];
