@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Il tuo armadietto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <span class="brand-name">Il tuo armadietto</span>
+  </div>
+  <button class="icon-btn" id="settingsBtn" title="Impostazioni backend" aria-label="Impostazioni">⚙</button>
+</header>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Il tuo armadietto</h1>
+      <p>Login vero su epicgames.com. Il codice che ottieni resta tra il tuo browser e il tuo backend.</p>
+    </div>
+    <div class="loadout-strip" id="loadoutStrip">
+      <div class="slot" data-label="Skin"><div class="slot-icon"></div></div>
+      <div class="slot" data-label="Zaino"><div class="slot-icon"></div></div>
+      <div class="slot" data-label="Piccone"><div class="slot-icon"></div></div>
+      <div class="slot" data-label="Deltaplano"><div class="slot-icon"></div></div>
+      <div class="slot" data-label="Emote"><div class="slot-icon"></div></div>
+    </div>
+  </section>
+
+  <section class="card login-card" id="loginCard">
+    <h2>Collega il tuo account</h2>
+    <ol class="steps">
+      <li>
+        <span>Apri questo indirizzo ed esegui il login con il tuo account Epic Games.</span>
+        <a class="btn-link" id="epicAuthLink" href="#" target="_blank" rel="noopener">Vai al login Epic Games</a>
+      </li>
+      <li><span>La pagina mostrerà un testo tipo <code>{"authorizationCode": "..."}</code>: copia solo il valore tra virgolette.</span></li>
+      <li><span>Incollalo qui sotto entro un minuto, prima che scada.</span></li>
+    </ol>
+    <form id="codeForm" class="code-form">
+      <input type="text" id="codeInput" placeholder="Incolla qui il tuo authorizationCode" autocomplete="off" spellcheck="false" />
+      <button type="submit" id="submitBtn">Carica il mio armadietto</button>
+    </form>
+    <p class="status" id="statusMsg" role="status"></p>
+  </section>
+
+  <section class="dashboard hidden" id="dashboard">
+    <div class="account-line">
+      <h2 id="displayName"></h2>
+    </div>
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="locker">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="outfits">Skin</button>
+        <button class="tab" data-cat="backpacks">Zaini</button>
+        <button class="tab" data-cat="pickaxes">Picconi</button>
+        <button class="tab" data-cat="gliders">Deltaplani</button>
+        <button class="tab" data-cat="emotes">Emote</button>
+      </div>
+      <div class="grid" id="lockerGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="settings-panel hidden" id="settingsPanel">
+  <h3>Backend</h3>
+  <p>Indirizzo del tuo backend (es. l'hostname Tailscale del Raspberry Pi).</p>
+  <input type="text" id="backendUrlInput" placeholder="http://100.x.x.x:3000" />
+  <button id="saveBackendUrl">Salva</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
