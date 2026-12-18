@@ -1,5 +1,6 @@
 const EPIC_CLIENT_ID = '3446cd72694c4a4485d81b66c86de95a';
 const EPIC_AUTH_URL = `https://www.epicgames.com/id/api/redirect?clientId=${EPIC_CLIENT_ID}&responseType=code`;
+const DEFAULT_BACKEND_URL = 'https://doma.tail0580b3.ts.net';
 
 const RARITY_VAR = {
   common: '--common', uncommon: '--uncommon', rare: '--rare',
@@ -16,7 +17,7 @@ let currentLocker = null;
 let currentCategory = 'outfits';
 
 function getBackendUrl() {
-  return localStorage.getItem('fnlocker_backend') || '';
+  return localStorage.getItem('fnlocker_backend') || DEFAULT_BACKEND_URL;
 }
 
 function setStatus(msg, kind) {
@@ -38,7 +39,8 @@ function initSettings() {
     panel.classList.toggle('hidden');
   });
   document.getElementById('saveBackendUrl').addEventListener('click', () => {
-    localStorage.setItem('fnlocker_backend', input.value.trim().replace(/\/$/, ''));
+    const val = input.value.trim().replace(/\/$/, '') || DEFAULT_BACKEND_URL;
+    localStorage.setItem('fnlocker_backend', val);
     panel.classList.add('hidden');
     setStatus('Indirizzo backend salvato.', 'ok');
   });
