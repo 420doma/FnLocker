@@ -62,6 +62,8 @@
     <div class="stats-row" id="statsRow"></div>
 
     <div class="locker">
+      <h3 class="locker-title" id="lockerTitle"></h3>
+      <div class="locker-head">
       <div class="tabs" id="tabs">
         <button class="tab active" data-cat="outfits">Skin</button>
         <button class="tab" data-cat="backpacks">Zaini</button>
@@ -73,6 +75,22 @@
         <button class="tab" data-cat="loadingscreens">Schermate</button>
         <button class="tab" data-cat="emotes">Emote</button>
       </div>
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Cerca per nome" autocomplete="off" aria-label="Cerca per nome" />
+        <select id="rarityFilter" aria-label="Rarità"><option value="all">Tutte le rarità</option></select>
+        <select id="passFilter" class="hidden" aria-label="Pass battaglia">
+          <option value="all">Tutti</option><option value="yes">Pass battaglia</option><option value="no">Altri</option>
+        </select>
+        <div class="export">
+          <button type="button" class="ghost" id="exportBtn">Esporta</button>
+          <div class="menu hidden" id="exportMenu">
+            <button type="button" data-scope="section">Solo sezione</button>
+            <button type="button" data-scope="all">Intero armadietto</button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <p class="result-count" id="resultCount"></p>
       <div class="grid" id="lockerGrid"></div>
     </div>
   </section>
@@ -85,6 +103,23 @@
   <input type="text" id="backendUrlInput" placeholder="http://100.x.x.x:3000" />
   <button id="saveBackendUrl">Salva</button>
 </div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet" id="modalSheet">
+    <button class="icon-btn modal-close" data-close aria-label="Chiudi">✕</button>
+    <div class="modal-preview"><img id="mImg" alt="" /></div>
+    <div class="modal-info">
+      <h3 id="mName"></h3>
+      <div class="chips" id="mChips"></div>
+      <div id="mStylesWrap">
+        <p class="mini-label" id="mStyleName">Stili</p>
+        <div class="styles" id="mStyles"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="app.js"></script>
 </body>
